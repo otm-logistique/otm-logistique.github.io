@@ -571,13 +571,22 @@ html.a-dys .page,html.a-t1 .page,html.a-t2 .page{word-break:break-word;overflow-
 .btn.lire{display:flex;width:max-content;margin:0 0 10px;color:var(--teal-2);border-color:var(--teal);background:#fff}.intro .btn.lire{margin:0 auto 14px}.btn.lire.on{background:var(--teal);color:#fff}
 .aide{max-height:92vh;overflow:auto;max-width:460px}.aide h2{font-size:1.35rem}.aide .ligne{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.aide .ligne small{display:block;color:var(--muted)}.aide .tailles{padding:12px 0;border-top:1px solid var(--line)}.aide .seg{margin-top:8px}.aide .switch{flex:none}.aide .switch input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
 @media(max-width:600px){.topbar .who{flex:1;min-width:0;display:block;text-align:center}}
+/* Calculatrice des questions de calcul */
+.calc{margin-top:14px;max-width:300px}.calc-t{display:inline-flex;align-items:center;gap:6px}
+.calc-c{margin-top:8px;padding:10px;background:var(--alt);border:1px solid var(--line);border-radius:var(--radius)}.calc-c[hidden]{display:none}
+.calc-e{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-m);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-bottom:8px}
+.calc-e small{display:block;min-height:20px;font-size:14px;line-height:20px;color:var(--muted)}.calc-e b{display:block;min-height:30px;font-size:22px;line-height:30px;color:var(--ink)}
+.calc-e:focus-visible,.calc-k button:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.calc-k{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:44px;gap:6px}
+.calc-k button{font:600 18px/1 Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:var(--r-m);background:#fff;color:var(--ink);cursor:pointer;padding:0;touch-action:manipulation}
+.calc-k .op{background:#E1F1EF;color:var(--teal-2)}.calc-k .ef{background:var(--ko-bg);color:var(--ko)}.calc-k .eg{grid-area:3/5/6/6;background:var(--teal);border-color:var(--teal);color:#fff;font-size:24px}.calc-k .z{grid-column:span 2}
 /*photos*/</style>
 </head>
 <body>
   <div id="app"><div class="page"><p>Chargement…</p></div></div>
   <noscript>Active JavaScript pour utiliser ce site.</noscript>
   <script type="module">// Cours chargés seulement pour la classe demandée. Changer OTMver à chaque publication d'un fichier de lib/.
-var OTMver="20261231-7";
+var OTMver="20261231-8";
 var V={
  "cap": {"id": "cap","name": "CAP 2OOL","fullName": "CAP Opérateur, opératrice logistique","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
  "tool": {"id": "tool","name": "CAP TOOL","fullName": "CAP Opérateur, opératrice logistique — 2e année","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
@@ -659,7 +668,7 @@ var Je={qcm:"QCM",vf:"Vrai ou faux ?",match:"Associe",order:"Remets dans l\u2019
 function Et(e){let s=rs[e.t];if(!s)throw new Error("Type inconnu : "+e.t);let t=s(e),i=U(`<div class="item item-${e.t}">
     <div class="item-type">${Je[e.t]||""}</div>
     ${e.q?`<div class="item-q">${e.q}</div>`:""}
-  </div>`);return i.appendChild(t.el),t.root=i,t}
+  </div>`);i.appendChild(t.el);(e.calc??e.t==="num")&&i.appendChild(OTMcalc());return t.root=i,t}
 var rs={qcm(e){let s=ne(e.o.map((n,r)=>r)),t=null,i=U(`<div class="opts">${s.map(n=>`<button type="button" class="opt" data-i="${n}">${c(e.o[n])}</button>`).join("")}</div>`);return i.addEventListener("click",n=>{let r=n.target.closest(".opt");!r||i.dataset.locked||(i.querySelectorAll(".opt").forEach(l=>l.classList.remove("sel")),r.classList.add("sel"),t=+r.dataset.i,i.dispatchEvent(new Event("change",{bubbles:!0})))}),{el:i,answered:()=>t!==null,grade:()=>({earned:t===e.a?1:0,total:1,sol:e.o[e.a],given:t==null?"\u2014":e.o[t]}),reveal(){i.dataset.locked=1,i.querySelectorAll(".opt").forEach(n=>{let r=+n.dataset.i;r===e.a?n.classList.add("ok"):r===t&&n.classList.add("ko")})}}},vf(e){let s=null,t=U('<div class="opts vf"><button type="button" class="opt" data-v="1"><i class=ic-check></i> Vrai</button><button type="button" class="opt" data-v="0"><i class=ic-x></i> Faux</button></div>');return t.addEventListener("click",i=>{let n=i.target.closest(".opt");!n||t.dataset.locked||(t.querySelectorAll(".opt").forEach(r=>r.classList.remove("sel")),n.classList.add("sel"),s=n.dataset.v==="1",t.dispatchEvent(new Event("change",{bubbles:!0})))}),{el:t,answered:()=>s!==null,grade:()=>({earned:s===e.a?1:0,total:1,sol:e.a?"Vrai":"Faux",given:s==null?"\u2014":s?"Vrai":"Faux"}),reveal(){t.dataset.locked=1,t.querySelectorAll(".opt").forEach(i=>{let n=i.dataset.v==="1";n===e.a?i.classList.add("ok"):n===s&&i.classList.add("ko")})}}},match(e){let s=ne(e.pairs.map((n,r)=>r)),t=U(`<div class="match">${e.pairs.map((n,r)=>`
       <label class="match-row"><span class="match-l">${c(n[0])}</span>
       <select data-i="${r}"><option value="">\u2014 choisir \u2014</option>${s.map(l=>`<option value="${l}">${c(e.pairs[l][1])}</option>`).join("")}</select>
@@ -1131,6 +1140,37 @@ function LPpriv(a,b){a.innerHTML=`<header class="topbar">
 <p>Si tu estimes que tes droits ne sont pas respectés, tu peux déposer une réclamation auprès de la <b>CNIL</b> sur <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">cnil.fr</a>.</p>
 </section>
 </main>`}
+// Calculatrice : affichée d'office sur les questions « num », sauf calc:0 ; ailleurs, seulement avec calc:1. Rien n'est enregistré.
+var OTMcalcOuv=!0;
+// Calcule une suite comme « 12.5×(3+4) ». Comme sur un téléphone, 200+20% donne 240. Rend NaN si c'est impossible.
+function OTMcalcule(s){let i=0,
+atome=()=>{if(s[i]==="("){i++;let v=somme();if(s[i]===")")i++;return v}let m=/^\d+(\.\d*)?(e[+-]?\d+)?/.exec(s.slice(i));if(!m)return NaN;i+=m[0].length;return+m[0]},
+signe=()=>{if(s[i]==="−"){i++;let r=signe();return{v:-r.v,p:r.p}}if(s[i]==="√"){i++;return{v:Math.sqrt(signe().v)}}let v=atome(),p=!1;for(;s[i]==="%";i++){v/=100;p=!0}return{v,p}},
+produit=()=>{let r=signe();for(;s[i]==="×"||s[i]==="÷";){let o=s[i++],b=signe().v;r={v:o==="×"?r.v*b:b===0?NaN:r.v/b}}return r},
+somme=()=>{let v=produit().v;for(;s[i]==="+"||s[i]==="−";){let o=s[i++],r=produit(),b=r.p?v*r.v:r.v;v=o==="+"?v+b:v-b}return v};
+let v=somme();return i<s.length||!isFinite(v)?NaN:+v.toPrecision(12)}
+function OTMcalcVoir(s){return s.replace(/\d+(\.\d*)?(e[+-]?\d+)?/g,x=>{let[a,b]=x.split(".");return/e/.test(x)?x.replace(".",","):a.replace(/\B(?=(\d{3})+$)/g,"\u202f")+(b===void 0?"":","+b)}).replace(/([+×÷]|[\d%)]−)/g,x=>x.length>1?x[0]+" − ":` ${x} `)}
+function OTMcalc(){let x="",fini=!1,K=["√","(",")","%","C","7","8","9","÷","⌫","4","5","6","×","=","1","2","3","−","0",",","+"],N={"√":"Racine carrée","(":"Ouvrir la parenthèse",")":"Fermer la parenthèse","%":"Pour cent",C:"Tout effacer","⌫":"Effacer le dernier","÷":"Divisé par","×":"Multiplié par","−":"Moins","+":"Plus","=":"Égal",",":"Virgule"},
+z=U(`<div class="calc"><button type="button" class="btn sm calc-t" aria-expanded="${OTMcalcOuv}"><i class=ic-calculator></i> <span></span></button><div class="calc-c" role="group" aria-label="Calculatrice"><div class="calc-e" tabindex="0" role="status" aria-label="Écran de la calculatrice"><small></small><b>0</b></div><div class="calc-k">${K.map(k=>`<button type="button" data-c="${k}" ${N[k]?`aria-label="${N[k]}"`:""} class="${k==="="?"eg":k==="0"?"z":/[C⌫]/.test(k)?"ef":/[\d,]/.test(k)?"":"op"}">${k}</button>`).join("")}</div></div></div>`),
+t=z.querySelector(".calc-t"),e=z.querySelector(".calc-e"),h=e.querySelector("small"),b=e.querySelector("b"),
+voir=()=>{t.setAttribute("aria-expanded",OTMcalcOuv);t.querySelector("span").textContent=OTMcalcOuv?"Cacher la calculatrice":"Calculatrice";z.querySelector(".calc-c").hidden=!OTMcalcOuv},
+touche=k=>{let d=x.slice(-1),haut="",ouv=x.split("(").length-x.split(")").length;
+if(k==="="){if(!x||fini)return;let v=OTMcalcule(x);h.textContent=OTMcalcVoir(x)+" =";fini=!0;x=isNaN(v)?"":String(v).replace("-","−");b.textContent=isNaN(v)?"Calcul impossible":OTMcalcVoir(x);return}
+if(k==="C")x="";else if(k==="⌫")x=fini?"":x.slice(0,-1);
+else{if(fini&&/[\d,(√]/.test(k)){x="";d=""}
+if(/\d/.test(k)){let n=/[\d.]*$/.exec(x)[0];if(n.replace(".","").length>14)return;x=n==="0"?x.slice(0,-1)+k:/[)%]/.test(d)?x+"×"+k:x+k}
+else if(k===","){let n=/[\d.]*$/.exec(x)[0];if(n.includes("."))return;x+=n?".":(/[)%]/.test(d)?"×":"")+"0."}
+else if(k==="("||k==="√")x+=(/[\d.)%]/.test(d)?"×":"")+k;
+else if(k===")"){if(ouv<1||!/[\d.)%]/.test(d))return;x+=k}
+else if(k==="%"){if(!/[\d.)]/.test(d))return;x+=k}
+else if(/[\d.)%]/.test(d))x+=k;
+else if(k==="−"&&/^$|[(×÷√]/.test(d))x+=k;
+else{let r=x.replace(/[+−×÷]+$/,"");if(r===x||!r||/[(√]$/.test(r))return;x=r+k}}
+fini=!1;h.textContent=haut;b.textContent=x?OTMcalcVoir(x):"0"};
+t.onclick=()=>{OTMcalcOuv=!OTMcalcOuv;voir()};
+z.querySelector(".calc-k").addEventListener("click",v=>{let k=v.target.closest("button");if(!k)return;touche(k.dataset.c);v.detail&&e.focus({preventScroll:!0})});
+z.querySelector(".calc-c").addEventListener("keydown",v=>{if(v.ctrlKey||v.metaKey||v.altKey)return;let k={"*":"×",x:"×","/":"÷","-":"−",".":",",Backspace:"⌫",Delete:"C",Enter:"="}[v.key]||v.key;if(v.key==="Enter"&&v.target!==e||!K.includes(k))return;v.preventDefault();touche(k)});
+voir();return z}
 // Aide à la lecture : réglages gardés sur l'appareil, par élève (jamais envoyés à la base), retirés de l'écran à la déconnexion.
 var OTMar={},OTMlu=null;
 function OTMaideCle(){return"otm_aide_"+g.student.id}
@@ -1141,7 +1181,7 @@ function OTMvoix(){return"speechSynthesis"in window&&speechSynthesis.getVoices()
 function OTMtais(){if(!OTMlu)return;let b=OTMlu.b;OTMlu=null;speechSynthesis.cancel();b&&(b.classList.remove("on"),b.innerHTML="<i class=ic-volume-2></i> \xC9couter")}
 // Texte d'un bloc, une ligne par élément ; les choix des listes et des classements sont lus une seule fois, à la fin.
 function OTMtexte(z){let k=z.cloneNode(!0),ch=[...new Set([...[...z.querySelectorAll("select option")].filter(o=>o.value).map(o=>o.textContent),...[...z.querySelectorAll(".sort .sort-row:first-child .seg button")].map(o=>o.textContent)])],tr=z.querySelector(".fill");
-k.querySelectorAll(".btn,.item-type,.order-hint,.order-ans .empty,.sort .seg,.arrow,.mark,.stars,script,style").forEach(x=>x.remove());k.querySelectorAll("select").forEach(x=>x.replaceWith(tr?" \u2026 ":""));
+k.querySelectorAll(".calc,.btn,.item-type,.order-hint,.order-ans .empty,.sort .seg,.arrow,.mark,.stars,script,style").forEach(x=>x.remove());k.querySelectorAll("select").forEach(x=>x.replaceWith(tr?" \u2026 ":""));
 k.querySelectorAll("p,li,button,div,td,th,h1,h2,h3,h4,small,figcaption,summary,span.match-l,li>b:first-child,br").forEach(x=>x.after("\n"));
 let t=k.textContent.replace(/[\u2192\u2194]/g,", ").split("\n").map(x=>x.replace(/\s+/g," ").trim()).filter(x=>/[\p{L}\p{N}]/u.test(x));ch.length&&t.push("Choix possibles : "+ch.join(" ; "));return t.flatMap(x=>x.length>200?(x.match(/[^.!?;:]+[.!?;:]*[\s»]*/g)||[x]):[x])}
 function OTMlis(z,b,t){let v=OTMvoix(),m=OTMlu?.b&&OTMlu.b===b;OTMtais();if(m||!v)return;t||=OTMtexte(z);if(!t.length)return;speechSynthesis.cancel();
