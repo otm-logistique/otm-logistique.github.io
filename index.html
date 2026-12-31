@@ -584,11 +584,11 @@ var V={
  "gatl": {"id": "gatl","name": "2GATL3","fullName": "Seconde professionnelle — Métiers de la gestion administrative, du transport et de la logistique","level": "avancé","paperByDefault": true,"pret": true,"blocs": [] },
  "log1": {"id": "log1","name": "1LOG","fullName": "Première bac pro Métiers de la logistique","level": "avancé","paperByDefault": true,"pret": true,"blocs": [] },
  "logt": {"id": "logt","name": "TLOG","fullName": "Terminale bac pro Logistique","level": "avancé","paperByDefault": true,"pret": true,"blocs": [] },
- "otm1": {"id": "otm1","name": "1OTM","fullName": "Première bac pro Organisation de transport de marchandises","level": "avancé","paperByDefault": true,"pret": false,"blocs": [] },
- "otmt": {"id": "otmt","name": "TOTM","fullName": "Terminale bac pro Organisation de transport de marchandises","level": "avancé","paperByDefault": true,"pret": false,"blocs": [] }
+ "otm1": {"id": "otm1","name": "1OTM","fullName": "Première bac pro Organisation de transport de marchandises","level": "avancé","paperByDefault": true,"pret": true,"blocs": [] },
+ "otmt": {"id": "otmt","name": "TOTM","fullName": "Terminale bac pro Organisation de transport de marchandises","level": "avancé","paperByDefault": true,"pret": true,"blocs": [] }
 };
 var et={};
-var OTMfich={cap:["cours-cap"],tool:["cours-cap","cap-tool"],gatl:["cours-gatl"],log1:["log1","cours-bacpro"],logt:["logt","cours-bacpro"],otm1:["cours-bacpro"],otmt:["cours-bacpro"]},OTMscr={},OTMvu=0;
+var OTMfich={cap:["cours-cap"],tool:["cours-cap","cap-tool"],gatl:["cours-gatl"],log1:["log1","cours-bacpro"],logt:["logt","cours-bacpro"],otm1:["otm1","cours-bacpro"],otmt:["otmt","cours-bacpro"]},OTMscr={},OTMvu=0;
 (window.OTMcours||={}).tool=()=>{let{course:o,ref:r}=OTMcours.cap();return{course:__mkTool(o,{poles:[]}).course,ref:__mkTool(o,r).ref}};
 function OTMscript(n){return OTMscr[n]||=(async()=>{for(let i=0;;i++)try{return await new Promise((ok,ko)=>{let s=document.createElement("script");s.src=`lib/${n}.js?v=${OTMver}`;s.onload=()=>ok();s.onerror=()=>{s.remove();ko()};document.head.append(s)})}catch{if(i>1){delete OTMscr[n];throw new Error("Les cours n’ont pas pu être chargés. Vérifie la connexion, puis réessaie.")}await new Promise(r=>setTimeout(r,1e3*(i+1)))}})()}
 async function OTMcharge(k,b){if(!V[k])return;await Promise.all([...OTMfich[k],...(k==="tool"&&b?["cap-tool-b"]:[])].map(OTMscript));if(!et[k]){let d=OTMcours[k](),n=V[k].name;Object.assign(V[k],d.course,{name:n});et[k]=d.ref}}
