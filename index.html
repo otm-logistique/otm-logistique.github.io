@@ -577,7 +577,7 @@ html.a-dys .page,html.a-t1 .page,html.a-t2 .page{word-break:break-word;overflow-
   <div id="app"><div class="page"><p>Chargement…</p></div></div>
   <noscript>Active JavaScript pour utiliser ce site.</noscript>
   <script type="module">// Cours chargés seulement pour la classe demandée. Changer OTMver à chaque publication d'un fichier de lib/.
-var OTMver="20261231-2";
+var OTMver="20261231-3";
 var V={
  "cap": {"id": "cap","name": "CAP 2OOL","fullName": "CAP Opérateur, opératrice logistique","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
  "tool": {"id": "tool","name": "CAP TOOL","fullName": "CAP Opérateur, opératrice logistique — 2e année","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
@@ -634,7 +634,7 @@ function ft(e){if(L){let n=()=>e();Ge().add(n);let r=a=>{a.key===He&&e()};window
 function te(e){let s=[];return e.blocs.forEach(t=>t.modules.forEach(i=>s.push({...i,bloc:t}))),s}
 function ge(e,s){return e?.vis&&e.vis[s.id]||s.defaultVis||"open"}
 function ns(e,s,t){let i=ge(e,s),n=ge(e,t);return i==="hidden"||n==="hidden"?"hidden":i==="locked"||n==="locked"?"locked":"open"}
-var be=e=>e?.games||"hidden";
+var be=e=>e?.games||"open";
 var Me=e=>e?.paperWeight??50;
 var _=e=>typeof e.num=="number"?"M"+e.num:e.num;
 var Ye=e=>e==null?null:Math.round(e/5*10)/10;
@@ -765,7 +765,7 @@ async function Ft(e){if(!await oe(5e3))return;ae("Accueil");let s=V[g.student.cl
     </div>
     <div class="bar big"><div class="bar-fill" style="width:${i.length?n/i.length*100:0}%"></div></div>
     ${l?`<a class="btn primary" href="#/eleve/m/${l.module.id}">${l.status==="inprogress"?"Continuer":"Commencer"} : ${c(l.module.title)} \u2192</a>`:""}
-  </section>`;a!=="hidden"&&(o+=`<a class="games-tile ${a==="locked"?"locked":""}" href="${a==="open"?"#/eleve/jeux":"#/eleve"}"><i class=ic-game></i> <b>Espace jeux</b> <span>${a==="open"?"Ouvert":"<i class=ic-lock></i> Bient\xF4t"}</span></a>`);for(let d of s.blocs){let m=i.filter(u=>u.bloc.id===d.id);if(m.length){o+=`<section class="bloc"><div class="bloc-head"><span class="bloc-code">${c(d.code)}</span><h2>${c(d.title)}</h2><p class="muted">${c(d.desc)}</p></div><div class="mod-grid">`;for(let u of m){let[p,h]=us[u.status],y=["done","available","inprogress"].includes(u.status),S=u.status==="locked"?u.lockReason==="prof"?"Ouvert plus tard par ton professeur":"Termine le module pr\xE9c\xE9dent pour le d\xE9bloquer":"";o+=`<${y?"a":"div"} class="mod-card st-${u.status}" ${y?`href="#/eleve/m/${u.module.id}"`:""}>
+  </section>`;a!=="hidden"&&i.some(d=>d.module.ready)&&(o+=`<a class="games-tile ${a==="locked"?"locked":""}" href="${a==="open"?"#/eleve/jeux":"#/eleve"}"><i class=ic-game></i> <b>Espace jeux</b> <span>${a==="open"?"Ouvert":"<i class=ic-lock></i> Ferm\xE9 pour le moment"}</span></a>`);for(let d of s.blocs){let m=i.filter(u=>u.bloc.id===d.id);if(m.length){o+=`<section class="bloc"><div class="bloc-head"><span class="bloc-code">${c(d.code)}</span><h2>${c(d.title)}</h2><p class="muted">${c(d.desc)}</p></div><div class="mod-grid">`;for(let u of m){let[p,h]=us[u.status],y=["done","available","inprogress"].includes(u.status),S=u.status==="locked"?u.lockReason==="prof"?"Ouvert plus tard par ton professeur":"Termine le module pr\xE9c\xE9dent pour le d\xE9bloquer":"";o+=`<${y?"a":"div"} class="mod-card st-${u.status}" ${y?`href="#/eleve/m/${u.module.id}"`:""}>
         <div class="mod-num">Module ${u.module.num}</div>
         <div class="mod-title">${c(u.module.title)}</div>
         <div class="mod-comp">${__cv(u.module.competences).map(ce=>`<span>${c(ce)}</span>`).join("")}</div>
@@ -820,7 +820,10 @@ async function Bt(e,s){if(!await oe())return;let t=Ne(s);if(!t||t.test||!t.cours
           <p>${a>=50?"Le module suivant est d\xE9bloqu\xE9 <i class=ic-party-popper></i>":"Le module suivant est d\xE9bloqu\xE9, mais pense \xE0 revoir ce module avec ton professeur."}</p>
           <details open><summary>Ma correction</summary>${ue(m)}</details>
           <div class="nav"><a class="btn primary" href="#/eleve">Retour \xE0 mon parcours</a></div></div>`}})}}
-async function Vt(e){if(await oe()){if(be(g.settings)!=="open"){location.hash="#/eleve";return}ae("Espace jeux"),le(e,'<div class="card empty-state"><div class="act-emoji big"><i class=ic-game></i></div><h2>Espace jeux</h2><p>Les jeux arrivent bient\xF4t : simulation d\u2019entrep\xF4t, chargement de camion, escape game logistique\u2026</p></div>',{back:"#/eleve"})}}
+async function Vt(e,k){if(!await oe(k?6e4:0))return;if(be(g.settings)!=="open"){location.hash="#/eleve";return}ae("Espace jeux");await OTMscript("jeux");OTMaide();if(!location.hash.startsWith("#/eleve/jeux"))return;
+// Modules dont le cours est terminé (ou le test passé). Rien n'est enregistré : ni note, ni progression.
+let l=qe(V[g.student.class_id],g.settings,g.student,g.attempts,g.paper).filter(d=>d.module.ready&&["done","available","inprogress"].includes(d.status)&&(d.courseDone||d.test||(g.student.unlocked||[]).includes("*"))).map(d=>d.module);
+OTMjeux(e,k,{mods:l,eleve:g.student.id,adapte:__pB(V[g.student.class_id])&&__aB(g.student),calme:!!(OTMar.voix||OTMar.dys),c,U,ne,Et,Oe,le})}
 async function Gt(e,s){if(!g&&!await oe())return;ae("R\xE9f\xE9rentiel");let t=g.student.class_id;le(e,`<div class="ref">${Ue(t,s,"#/eleve/ref",{isStudent:!0})}</div>`,{back:s.length?"#/eleve/ref"+(s.length>1?"/"+s[0]:""):"#/eleve"}),Ie(e,t,"#/eleve/ref")}
 var ze=null;
 var q=null;
@@ -953,7 +956,7 @@ function ws(e){return`<div class="card legend"><b>Comment \xE7a marche ?</b>
     <p class="muted">Un bloc masqu\xE9 ou verrouill\xE9 s\u2019applique \xE0 tous ses modules. Les modules \xAB en pr\xE9paration \xBB appara\xEEtront avec la mention \xAB Bient\xF4t disponible \xBB.</p></div>
   ${e.blocs.map(s=>`<section class="card bloc-set"><div class="bloc-set-head"><div><span class="bloc-code">${c(s.code)}</span><h3>${c(s.title)}</h3></div>${it(s.id,ge(q.settings,s))}</div>
     <table class="tbl">${s.modules.map(t=>`<tr><td><b>${_(t)}</b> ${c(t.title)} ${t.ready?"":'<span class="badge soft">en pr\xE9paration</span>'}<br><small class="muted">${(t.competences||[]).join(" \xB7 ")}</small></td><td>${it(t.id,ge(q.settings,t))}</td></tr>`).join("")}</table></section>`).join("")}
-  <section class="card bloc-set"><div class="bloc-set-head"><div><h3><i class=ic-game></i> Espace jeux</h3><p class="muted">Rubrique pr\xE9vue pour les jeux \xE0 venir.</p></div>${it("__games",be(q.settings))}</div></section>
+  <section class="card bloc-set"><div class="bloc-set-head"><div><h3><i class=ic-game></i> Espace jeux</h3><p class="muted">Cinq jeux de r\xE9vision sur les cours d\xE9j\xE0 termin\xE9s par l\u2019\xE9l\xE8ve. Aucun effet sur les notes.</p></div>${it("__games",be(q.settings))}</div></section>
   <section class="card"><h3>Pond\xE9ration de la partie papier</h3><p class="muted">Utilis\xE9 quand une note papier est saisie pour un module.</p>
     <label>Part de la note papier : <input type="number" class="pw" min="0" max="100" step="5" value="${Me(q.settings)}"> %</label></section>`}
 function Ss(e){let{app:s}=P;s.querySelectorAll(".seg.vis").forEach(t=>t.addEventListener("click",async i=>{let n=i.target.closest("button");if(!n)return;let r=structuredClone(q.settings||{});r.vis||={},t.dataset.id==="__games"?r.games=n.dataset.v:r.vis[t.dataset.id]=n.dataset.v;try{await Ke(e.id,r),q.settings=r,Yt(),T("Parcours mis \xE0 jour","ok")}catch(l){T(l.message,"err")}})),s.querySelector(".pw").onchange=async t=>{let i=structuredClone(q.settings||{});i.paperWeight=Math.max(0,Math.min(100,Number(t.target.value))),await Ke(e.id,i),q.settings=i,T("Pond\xE9ration enregistr\xE9e","ok")}}
@@ -1159,7 +1162,7 @@ new MutationObserver(OTMboutons).observe(N,{childList:!0,subtree:!0});
 N.addEventListener("click",e=>{let k=OTMar.voix&&e.target.closest(".mcard.flip");k&&OTMlis(k,null,[k.querySelector(".front").textContent])});
 if("speechSynthesis"in window){speechSynthesis.cancel();OTMvoix();speechSynthesis.addEventListener?.("voiceschanged",OTMboutons)}
 window.addEventListener("pagehide",OTMtais);
-async function Jt(){OTMtais();let e=(location.hash.replace(/^#\/?/,"")||"").split("/").filter(Boolean);window.scrollTo(0,0);try{if((e[0]==="prof"||!Fe())&&OTMaideFin(),e[0]!=="eleve"&&await OTMsite(),e[0]==="prof")return e.length===1?Qt(N):e[1]==="compte"?OTMcompte(N):e[1]==="gestion"?OTMgestion(N):Wt(N,e[1],e[2]||"suivi",e[3],e.slice(3));if(xe(),e[0]==="donnees")return LPpriv(N,Fe()?"#/eleve":"#/");if(e[0]==="eleve"){if(!Fe()){location.hash="#/";return}return e[1]==="jeux"?Vt(N):e[1]==="ref"?Gt(N,e.slice(2)):e[1]==="m"&&e[2]?e[3]==="cours"?zt(N,e[2]):e[3]==="a"&&e[4]?tt(N,e[2],e[4]):e[3]==="test"?Bt(N,e[2]):Nt(N,e[2]):Ft(N)}if(Fe()){location.hash="#/eleve";return}if(e[0]==="classe"&&V[e[1]])return OTMcode(N,e[1]);OTMhome(N)}catch(s){console.error(s),N.innerHTML=`<div class="page"><div class="card"><h2>Oups\u2026</h2><p>${s.message}</p><a class="btn" href="#/">Retour \xE0 l\u2019accueil</a></div></div>`}}
+async function Jt(){OTMtais();let e=(location.hash.replace(/^#\/?/,"")||"").split("/").filter(Boolean);window.scrollTo(0,0);try{if((e[0]==="prof"||!Fe())&&OTMaideFin(),e[0]!=="eleve"&&await OTMsite(),e[0]==="prof")return e.length===1?Qt(N):e[1]==="compte"?OTMcompte(N):e[1]==="gestion"?OTMgestion(N):Wt(N,e[1],e[2]||"suivi",e[3],e.slice(3));if(xe(),e[0]==="donnees")return LPpriv(N,Fe()?"#/eleve":"#/");if(e[0]==="eleve"){if(!Fe()){location.hash="#/";return}return e[1]==="jeux"?Vt(N,e[2]):e[1]==="ref"?Gt(N,e.slice(2)):e[1]==="m"&&e[2]?e[3]==="cours"?zt(N,e[2]):e[3]==="a"&&e[4]?tt(N,e[2],e[4]):e[3]==="test"?Bt(N,e[2]):Nt(N,e[2]):Ft(N)}if(Fe()){location.hash="#/eleve";return}if(e[0]==="classe"&&V[e[1]])return OTMcode(N,e[1]);OTMhome(N)}catch(s){console.error(s),N.innerHTML=`<div class="page"><div class="card"><h2>Oups\u2026</h2><p>${s.message}</p><a class="btn" href="#/">Retour \xE0 l\u2019accueil</a></div></div>`}}
 window.addEventListener("hashchange",Jt);
 Jt();
 </script>
