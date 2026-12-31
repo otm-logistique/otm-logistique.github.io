@@ -274,6 +274,18 @@ select.ok,input.ok{border-color:var(--ok);background:var(--ok-bg)}select.ko,inpu
 .pc-url{font-size:.7rem;color:#333;word-break:break-all}.pc-note{font-size:.65rem;color:#777;margin-top:4px}
 @media print{.no-print{display:none}body{background:#fff}.print-grid{padding:0}}
 
+/* Suivi par compétence */
+.comp-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0}.comp-head h2{margin:0}
+.comp-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.comp-nav a{padding:8px 14px;border:1.5px solid var(--line);border-radius:var(--r-m);background:#fff;color:var(--ink);font-weight:600;text-decoration:none}.comp-nav a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.nv0{background:var(--ok);color:#fff}.nv1{background:var(--ok-bg);color:var(--ok)}.nv2{background:var(--mid-bg);color:var(--mid)}.nv3{background:var(--ko-bg);color:var(--ko)}.nvp{background:var(--alt);color:var(--muted)}
+span.nv{display:inline-block;padding:3px 10px;border-radius:var(--r-s);font-weight:700;font-size:.85rem}.nv-leg{display:flex;flex-wrap:wrap;gap:8px}.nv-leg small{font-weight:500}
+.tbl td.nv{border:2px solid #fff}.comp-tbl th{text-align:center}.comp-tbl th:first-child,.comp-tbl td:first-child{position:sticky;left:0;z-index:1;text-align:left;white-space:nowrap}.comp-tbl td:first-child{background:#fff}
+.fiche{max-width:900px;margin:14px auto}.fiche h1{font-size:1.7rem;margin:0}.fiche h3{font-size:1.05rem;margin:0 0 6px}.fiche p{margin:.4em 0}.fiche ul{margin:0;padding-left:1.2em}
+.fiche-top{display:flex;justify-content:space-between;gap:12px}.fiche-ch{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fiche-g{margin-top:16px}.fiche .tbl th,.fiche .tbl td{padding:6px 8px}.fiche .tbl td:nth-child(4){white-space:nowrap}.fiche-r{font-size:.85rem}.fiche-obs{border:1px solid var(--line);border-radius:var(--r-m);padding:10px;min-height:110px;margin-top:16px}
+.fiche .tbl th:nth-child(1){width:42%}.fiche .tbl th:nth-child(3){width:9%}.fiche .tbl th:nth-child(4){width:19%}.fiche-top>p{white-space:nowrap}.comp-tbl{margin:0}.tbl-wrap+h2{margin-top:28px}
+@media print{.no-print{display:none!important}.topbar,.tabs{display:none}.page.wide{max-width:none;padding:0;margin:0}.fiche,.fiche *,.nv{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fiche{max-width:none;margin:0;padding:0;box-shadow:none;font-size:10.5pt;line-height:1.4;page-break-after:always;break-after:page}.fiche:last-child{page-break-after:auto;break-after:auto}.fiche tr,.fiche-obs{page-break-inside:avoid;break-inside:avoid}.fiche h3{page-break-after:avoid;break-after:avoid}}
+
 /* Toast */
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:var(--r-m);opacity:0;transition:.3s;z-index:100;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}.toast.ok{background:var(--ok)}.toast.err{background:var(--ko)}
@@ -811,12 +823,12 @@ function Qt(e){xe(),e.innerHTML=`<div class="login-wrap"><div class="login-card"
     <a class="prof-link" href="#/">\u2190 Accueil</a>
     ${L?'<div class="demo-note"><b>Mode d\xE9mo</b> \u2014 mot de passe : <code>prof</code></div>':""}
   </div></div>`;let s=e.querySelector("form");s.onsubmit=async t=>{t.preventDefault(),s.querySelector(".err").textContent="";try{await at(s.email?.value,s.pw.value),location.hash="#/prof/-/suivi"}catch(i){s.querySelector(".err").textContent=i.message}}}
-var fs=[["suivi","<i class=ic-live></i> Suivi en direct"],["notes","<i class=ic-chart></i> Notes"],["eleves","<i class=ic-users></i> \xC9l\xE8ves & codes"],["parcours","<i class=ic-map></i> Parcours"],["ref","<i class=ic-book></i> R\xE9f\xE9rentiel"],["export","<i class=ic-dl></i> Export"]];
+var fs=[["suivi","<i class=ic-live></i> Suivi en direct"],["notes","<i class=ic-chart></i> Notes"],["comp","<i class=ic-target></i> Comp\xE9tences"],["eleves","<i class=ic-users></i> \xC9l\xE8ves & codes"],["parcours","<i class=ic-map></i> Parcours"],["ref","<i class=ic-book></i> R\xE9f\xE9rentiel"],["export","<i class=ic-dl></i> Export"]];
 async function Wt(e,s,t,i,n=[]){let OTMp=await OTMprofil();if(!OTMp){location.hash="#/prof";return}if(OTMp.mdp_provisoire){location.hash="#/prof/compte";return}if(!OTMp.classes.includes(s)){let r=OTMp.classes[0];if(!r)return OTMvide(e,OTMp);location.hash=`#/prof/${r}/suivi`;return}let OTMp2=P={app:e,classId:s,tab:t,arg:i,rest:n};await G();if(P!==OTMp2)return;xe(),ze=ft(OTMrecu)}
 // Suivi en direct : chaque changement reçu est appliqué sur place ; on ne recharge la classe que si c'est nécessaire.
 var OTMfile=null,OTMr=0;
 function OTMoccupe(){let e=document.activeElement;return e&&P?.app.contains(e)&&/INPUT|TEXTAREA|SELECT/.test(e.tagName)}
-function OTMaffiche(){let s=window.scrollY,o=[...P.app.querySelectorAll(".corr-row:not(.hidden)")].map(x=>x.dataset.m);Yt();o.forEach(m=>P.app.querySelector(`.corr-row[data-m="${m}"]`)?.classList.remove("hidden"));window.scrollTo(0,s)}
+function OTMaffiche(){let s=window.scrollY,x=P.app.querySelector(".tbl-wrap")?.scrollLeft,o=[...P.app.querySelectorAll(".corr-row:not(.hidden)")].map(x=>x.dataset.m);Yt();o.forEach(m=>P.app.querySelector(`.corr-row[data-m="${m}"]`)?.classList.remove("hidden"));if(x)P.app.querySelector(".tbl-wrap").scrollLeft=x;window.scrollTo(0,s)}
 function OTMrendu(){if(!["suivi","eleve","notes"].includes(P?.tab)||OTMr)return;OTMr=setTimeout(function f(){if(!ze){OTMr=0;return}if(OTMoccupe()){OTMr=setTimeout(f,4e3);return}OTMr=0;OTMaffiche()},2500)}
 function OTMrecu(p){if(!p?.table)return Kt();if(OTMfile)return void OTMfile.push(p);if(!q)return Kt();let{table:t,eventType:y,new:n}=p,ici=k=>q.students.some(s=>s.id===k);
 if(y==="DELETE")return p.old?.id&&t==="attempts"&&!q.attempts.some(a=>a.id===p.old.id)?void 0:Kt();
@@ -826,12 +838,12 @@ if(t==="attempts"){let i=q.attempts.findIndex(a=>a.id===n.id);i<0?q.attempts.pus
 Kt()}
 function Kt(){st||(st=!0,setTimeout(async()=>{st=!1;if(!ze)return;if(OTMoccupe()){setTimeout(Kt,4e3);return}let s=window.scrollY;await G(!0);window.scrollTo(0,s)},600))}
 async function G(OTMd){let p=P;OTMfile||=[];try{let[d]=await Promise.all([ct(p.classId,p.tab==="eleve"&&p.arg),OTMcharge(p.classId,!0)]);if(p!==P)return;q=d}catch(s){if(p!==P)return;if(OTMd&&q)return;p.app.innerHTML=`<div class="page"><div class="card">Erreur de chargement : ${c(s.message)}</div></div>`;return}finally{if(p===P){let f=OTMfile||[];OTMfile=null;f.forEach(OTMrecu)}}OTMd?OTMaffiche():Yt()}
-function Yt(){let{app:e,classId:s,tab:t,arg:i}=P,n=V[s],r=t==="eleve"?hs(n,i):t==="imprimer"?Cs(n):t==="ref"?`<div class="ref">${Ue(s,P.rest,`#/prof/${s}/ref`)}</div>`:({suivi:Ht,notes:qs,eleves:xs,parcours:ws,export:Es}[t]||Ht)(n);if(t==="imprimer"){e.innerHTML=r,Ls();return}e.innerHTML=`<header class="topbar prof">
+function Yt(){let{app:e,classId:s,tab:t,arg:i}=P,n=V[s],r=t==="eleve"?hs(n,i):t==="imprimer"?Cs(n):t==="ref"?`<div class="ref">${Ue(s,P.rest,`#/prof/${s}/ref`)}</div>`:({suivi:Ht,notes:qs,comp:OTMcomp,eleves:xs,parcours:ws,export:Es}[t]||Ht)(n);if(t==="imprimer"){e.innerHTML=r,Ls();return}e.innerHTML=`<header class="topbar prof">
     <div class="brand"><i class=emb></i>${c(F.APP_NAME)} <span class="muted">\xB7 prof</span>${L?' <span class="badge warn">d\xE9mo</span>':""}</div>
     <div class="class-switch">${OTMprof.classes.map(l=>V[l]).map(l=>`<a class="${l.id===s?"on":""}" href="#/prof/${l.id}/${t==="eleve"?"suivi":t}">${c(l.name)}</a>`).join("")}</div>
     ${OTMacts()}</header>
   <nav class="tabs">${fs.map(([l,a])=>`<a class="${l===t?"on":""}" href="#/prof/${s}/${l}">${a}</a>`).join("")}</nav>
-  <main class="page wide">${r}</main>`,e.querySelector(".logout").onclick=async()=>{xe(),await lt(),location.hash="#/prof"},({suivi:vs,notes:$s,eleves:ys,parcours:Ss,export:Ts,eleve:bs,ref:()=>Ie(e,s,`#/prof/${s}/ref`)}[t]||(()=>{}))(n)}
+  <main class="page wide">${r}</main>`,e.querySelector(".logout").onclick=async()=>{xe(),await lt(),location.hash="#/prof"},({suivi:vs,notes:$s,comp:OTMcompB,eleves:ys,parcours:Ss,export:Ts,eleve:bs,ref:()=>Ie(e,s,`#/prof/${s}/ref`)}[t]||(()=>{}))(n)}
 var Be=(e,s)=>qe(e,q.settings,s,q.attempts.filter(t=>t.student_id===s.id),q.paper);
 function Ht(e){let s=q.students.filter(r=>r.active),t=s.filter(ie),i=s.map(r=>{let l=Be(e,r).filter(h=>h.status!=="hidden"),a=l.filter(h=>h.status==="done").length,o=se(l),d=[...q.attempts].filter(h=>h.student_id===r.id&&h.kind==="test"&&!h.voided).sort((h,y)=>h.created_at<y.created_at?1:-1)[0],m=d&&te(e).find(h=>h.id===d.module_id),u=[];o!=null&&o<10&&u.push("Moyenne < 10");let p=q.attempts.filter(h=>h.student_id===r.id&&h.kind==="activity").slice(-3);return p.length===3&&p.every(h=>h.score<50)&&u.push("3 activit\xE9s < 50 %"),ie(r)&&r.last_seen&&r.location&&/TEST/.test(r.location)&&u.push("En test"),{st:r,list:l,done:a,avg:o,last:d,lastMod:m,alerts:u}}),n=se(i.filter(r=>r.avg!=null).map(r=>({final20:r.avg})));return`<div class="kpis">
     <div class="kpi"><b>${t.length}</b><span>connect\xE9(s) maintenant</span></div>
@@ -852,7 +864,7 @@ function Ht(e){let s=q.students.filter(r=>r.active),t=s.filter(ie),i=s.map(r=>{l
       <td>${r.alerts.map(l=>`<span class="alert">${c(l)}</span>`).join(" ")}</td></tr>`).join("")}
   </table></div>`:`<div class="card empty-state"><p>Aucun \xE9l\xE8ve dans cette classe.</p><a class="btn primary" href="#/prof/${e.id}/eleves">Ajouter des \xE9l\xE8ves et g\xE9n\xE9rer les codes</a></div>`}`}
 function vs(e){P.app.querySelectorAll("tr.clickable").forEach(s=>s.onclick=()=>{location.hash=`#/prof/${e.id}/eleve/${s.dataset.id}`})}
-function hs(e,s){let t=q.students.find(a=>a.id===s);if(!t)return'<div class="card">\xC9l\xE8ve introuvable.</div>';let i=Be(e,t).filter(a=>a.status!=="hidden"),n=se(i),l=q.attempts.filter(a=>a.student_id===t.id&&!a.voided).reduce((a,o)=>a+(o.duration_s||0),0);return`<a class="btn ghost sm" href="#/prof/${e.id}/suivi">\u2190 Retour au suivi</a>
+function hs(e,s){let t=q.students.find(a=>a.id===s);if(!t)return'<div class="card">\xC9l\xE8ve introuvable.</div>';let i=Be(e,t).filter(a=>a.status!=="hidden"),n=se(i),l=q.attempts.filter(a=>a.student_id===t.id&&!a.voided).reduce((a,o)=>a+(o.duration_s||0),0);return`<a class="btn ghost sm" href="#/prof/${e.id}/suivi">\u2190 Retour au suivi</a> <a class="btn ghost sm" href="#/prof/${e.id}/comp/${t.id}"><i class=ic-target></i> Bilan par comp\xE9tence</a>
   <section class="card student-head"><h1>${c(t.pseudo)}</h1>
     <div class="row-info"><span>Code : <b class="mono">${je(t.code)}</b></span><span>${ie(t)?'<span class="dot on"></span> en ligne \xB7 '+c(t.location||""):"Vu "+_e(t.last_seen)}</span>
     <span>Moyenne : <b>${w(n)}/20</b></span><span>Temps de travail : <b>${wt(l)}</b></span></div>
@@ -937,6 +949,44 @@ function Es(e){return`<section class="card"><h2>Exporter les r\xE9sultats \u2014
     <section class="card"><h2>D\xE9tail des tentatives</h2><p>Toutes les activit\xE9s et tests, avec date, score et dur\xE9e.</p><button class="btn dl2"><i class=ic-dl></i> T\xE9l\xE9charger le d\xE9tail</button></section>`}
 function Ts(e){let{app:s}=P,t=r=>"\uFEFF"+r.map(l=>l.map(a=>`"${String(a??"").replace(/"/g,'""')}"`).join(";")).join(`\r
 `),i=(r,l)=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([l],{type:"text/csv;charset=utf-8"})),a.download=r,a.click()},n=r=>r==null?"":String(r).replace(".",",");s.querySelector(".dl").onclick=()=>{let r=te(e).filter(o=>o.ready),l=["\xC9l\xE8ve","Code",...r.flatMap(o=>[`${_(o)} test /100`,`${_(o)} test /20`,`${_(o)} papier /20`,`${_(o)} finale /20`]),"Moyenne /20"],a=q.students.map(o=>{let d=Be(e,o);return[o.pseudo,o.code,...r.flatMap(m=>{let u=d.find(p=>p.module.id===m.id);return[u?.test?.score??"",n(u?.online20),n(u?.paper20),n(u?.final20)]}),n(se(d.filter(m=>m.status!=="hidden")))]});i(`notes_${e.id}_${new Date().toISOString().slice(0,10)}.csv`,t([l,...a]))},s.querySelector(".dl2").onclick=()=>{let r=te(e),l=q.attempts.map(a=>{let o=q.students.find(u=>u.id===a.student_id),d=r.find(u=>u.id===a.module_id),m=d?.activites?.find(u=>u.id===a.item_id);return[o?.pseudo,new Date(a.created_at).toLocaleString("fr-FR"),d?`${_(d)}`:a.module_id,a.kind==="test"?"Test final":a.kind==="course"?"Cours":"Activit\xE9",m?.title||"",a.score,n(a.score/5),a.duration_s||"",a.voided?"annul\xE9":""]});i(`detail_${e.id}_${new Date().toISOString().slice(0,10)}.csv`,t([["\xC9l\xE8ve","Date","Module","Type","Activit\xE9","Score /100","Sur 20","Dur\xE9e (s)","Statut"],...l]))}}
+// Suivi par compétence (profs) : calculé à partir des codes `competences` des modules et des notes déjà enregistrées. Rien n'est écrit dans la base.
+var OTMniv=[[16,"Maîtrisé"],[12,"Acquis"],[8,"En cours d’acquisition"],[0,"Non acquis"]],OTMed=!1;
+var OTMnv=n=>OTMniv.findIndex(x=>n>=x[0]);
+function OTMgr(k){return et[k].poles.map(p=>{let[a,...b]=p.title.split(" — "),l=p.competences||[];return{id:p.id,court:p.id==="ED"?"Éco-droit":a,titre:(b.length||/^(Bloc|Groupe) \d/.test(a))&&p.bloc||p.title,comps:l.length?l.map(d=>({code:d.code,titre:d.title})):[{code:p.id,titre:b.join(" — ")||p.title}]}})}
+function OTMmods(e,st){return Be(e,st).filter(a=>a.status!=="hidden")}
+// Une compétence = moyenne des notes finales des modules qui la travaillent. Sans test ni note papier : seulement le score des activités, sans niveau.
+function OTMev(list,code){let l=list.filter(a=>(a.module.competences||[]).some(i=>i===code||i.startsWith(code+"."))),p=l.filter(a=>a.final20==null).flatMap(a=>Object.values(a.best));
+return{mods:l,ev:l.filter(a=>a.final20!=null).length,tot:l.length,note:se(l),pct:p.length?Math.round(p.reduce((x,y)=>x+y,0)/p.length):null}}
+function OTMevg(list,g){let l=g.comps.map(d=>OTMev(list,d.code)),p=l.filter(x=>x.note==null&&x.pct!=null);return{ev:l.filter(x=>x.note!=null).length,tot:l.length,note:se(l.map(x=>({final20:x.note}))),pct:p.length?Math.round(p.reduce((x,y)=>x+y.pct,0)/p.length):null}}
+function OTMcell(x,quoi){if(x.note!=null){let i=OTMnv(x.note);return`<td class="nv nv${i}" title="${OTMniv[i][1]} · ${quoi} : ${x.ev} sur ${x.tot}"><b>${w(x.note)}</b></td>`}return x.pct!=null?`<td class="nv nvp" title="Activités commencées, pas encore de test">${x.pct} %</td>`:'<td class="nv muted" title="Pas encore travaillé">—</td>'}
+function OTMcomp(e){let a=P.arg,s=q.students.filter(r=>r.active),st=a&&q.students.find(r=>r.id===a);
+if(!te(e).some(m=>m.ready))return`<div class="card empty-state"><h2>Compétences</h2><p>Les cours de cette classe ne sont pas encore en ligne. Le suivi s’affichera dès les premiers résultats.</p></div>`;
+if(!s.length&&!st)return`<div class="card empty-state"><p>Aucun élève dans cette classe.</p></div>`;
+if(st||a==="toutes")return OTMfiches(e,st?[st]:s);
+let G=OTMgr(e.id),g=a&&G.find(x=>"g-"+x.id===a),u=`#/prof/${e.id}/comp`,L=s.map(r=>({st:r,list:OTMmods(e,r)})),
+C=g?g.comps.map(d=>({n:d.code,t:d.titre,f:l=>OTMev(l,d.code)})):G.map(x=>({n:x.court,t:x.comps.length>1?x.titre:x.comps[0].titre,h:x.comps.length>1&&`${u}/g-${x.id}`,f:l=>OTMevg(l,x)})),
+quoi=g?"modules évalués":"compétences évaluées",M=L.map(r=>C.map(k=>k.f(r.list)));
+return`<div class="comp-head"><h2>Compétences — ${c(e.name)}</h2><a class="btn" href="${u}/toutes"><i class=ic-print></i> Fiches bilan de la classe</a></div>
+  ${G.some(x=>x.comps.length>1)?`<nav class="comp-nav"><a class="${g?"":"on"}" href="${u}">Vue d’ensemble</a>${G.filter(x=>x.comps.length>1).map(x=>`<a class="${g===x?"on":""}" href="${u}/g-${x.id}">${c(x.court)}</a>`).join("")}</nav>`:""}
+  ${g?`<p><b>${c(g.titre)}</b></p>`:""}
+  <p class="nv-leg">${OTMniv.map((x,i)=>`<span class="nv nv${i}">${x[1]} <small>${i?`${x[0]} à ${OTMniv[i-1][0]}`:"16 et plus"}</small></span>`).reverse().join("")}<span class="nv nvp">% <small>activités, pas encore de test</small></span></p>
+  <p class="muted">Note sur 20 : moyenne des modules évalués (test en ligne et note papier). Clique sur un élève pour ouvrir sa fiche bilan.</p>
+  <div class="tbl-wrap"><table class="tbl grid comp-tbl"><tr><th>Élève</th>${C.map(k=>`<th title="${c(k.t)}">${k.h?`<a href="${k.h}">${c(k.n)}</a>`:c(k.n)}</th>`).join("")}</tr>
+  ${L.map((r,i)=>`<tr><td><a href="${u}/${r.st.id}">${c(r.st.pseudo)}</a></td>${M[i].map(x=>OTMcell(x,quoi)).join("")}</tr>`).join("")}</table></div>
+  <h2>Où en est la classe</h2>
+  <div class="tbl-wrap"><table class="tbl grid"><tr><th>${g?"Compétence":"Partie du référentiel"}</th>${OTMniv.map(x=>`<th>${x[1]}</th>`).reverse().join("")}<th>Pas évalué</th><th>Moyenne</th></tr>
+  ${C.map((k,j)=>{let l=M.map(m=>m[j].note),v=l.filter(x=>x!=null),m=se(v.map(x=>({final20:x})));return`<tr><td><b>${c(k.n)}</b> ${c(k.t===k.n?"":k.t)}</td>${OTMniv.map((x,i)=>v.filter(y=>OTMnv(y)===i).length).reverse().map(n=>`<td class="${n?"":"muted"}">${n}</td>`).join("")}<td class="muted">${l.length-v.length}</td>${m==null?'<td class="muted">—</td>':`<td class="nv nv${OTMnv(m)}"><b>${w(m)}</b></td>`}</tr>`}).join("")}</table></div>`}
+function OTMfiches(e,l){let u=`#/prof/${e.id}/comp`,ed=et[e.id].poles.some(p=>p.id==="ED");return`<div class="comp-head no-print"><a class="btn ghost sm" href="${u}">← Toute la classe</a>${ed?`<label><input type="checkbox" class="edx" ${OTMed?"checked":""}> Ajouter l’économie-droit</label>`:""}<button class="btn primary do-print"><i class=ic-print></i> Imprimer ${l.length>1?`les ${l.length} fiches`:"la fiche"}</button></div>${l.map(s=>OTMfiche(e,s)).join("")}`}
+function OTMfiche(e,st){let list=OTMmods(e,st),G=OTMgr(e.id).filter(g=>OTMed||g.id!=="ED");if(G.every(g=>g.comps.length===1))G=[{titre:"Domaines du référentiel",comps:G.flatMap(g=>g.comps)}];G=G.map(g=>({...g,l:g.comps.map(d=>({...d,...OTMev(list,d.code)}))}));let ev=G.flatMap(g=>g.l).filter(x=>x.note!=null).sort((a,b)=>b.note-a.note),nb=G.reduce((n,g)=>n+g.l.length,0),fort=ev.filter(x=>x.note>=12).slice(0,3),bas=ev.filter(x=>x.note<12).reverse().slice(0,3),
+li=(t,l)=>l.length?`<div><h3>${t}</h3><ul>${l.map(x=>`<li>${c(x.titre)} (${w(x.note)}/20)</li>`).join("")}</ul></div>`:"";
+return`<section class="card fiche"><div class="fiche-top"><div><small class="muted">${c(F.APP_NAME)} · Bilan de compétences</small><h1>${c(st.pseudo)}</h1><p>${c(e.name)} · ${c(e.fullName)}</p></div><p class="muted">${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}</p></div>
+  ${__pB(e)&&__aB(st)?'<p class="muted no-print">Parcours adapté : les notes viennent de tests plus faciles. Cette ligne n’est pas imprimée.</p>':""}
+  <p class="fiche-ch"><span>Moyenne : <b>${w(se(list))}${se(list)==null?"":"/20"}</b></span><span>Modules terminés : <b>${list.filter(a=>a.status==="done").length}/${list.length}</b></span><span>Compétences évaluées : <b>${ev.length}/${nb}</b></span></p>
+  ${fort.length+bas.length?`<div class="two-col">${li("Points forts",fort)}${li("À retravailler",bas)}</div>`:'<p>Aucune compétence évaluée pour l’instant : il faut avoir passé au moins un test.</p>'}
+  ${G.map(g=>{let v=g.l.filter(x=>x.note!=null||x.pct!=null),r=g.l.filter(x=>!v.includes(x));return`<div class="fiche-g"><h3>${c(g.titre)}</h3>${v.length?`<table class="tbl"><tr><th>Compétence</th><th>Modules</th><th>Note</th><th>Niveau</th></tr>${v.map(x=>`<tr><td><b>${c(x.code)}</b> ${c(x.titre)}</td><td><small>${x.mods.map(a=>a.final20!=null?`${c(a.module.title)} : <b>${w(a.final20)}/20</b>`:Object.keys(a.best).length?`${c(a.module.title)} : activités en cours`:"").filter(Boolean).join("<br>")}${x.ev&&x.ev<x.tot?`<br><span class="muted">${x.ev} module${x.ev>1?"s":""} évalué${x.ev>1?"s":""} sur ${x.tot}</span>`:""}</small></td>${x.note!=null?`<td><b>${w(x.note)}</b></td><td><span class="nv nv${OTMnv(x.note)}">${OTMniv[OTMnv(x.note)][1]}</span></td>`:`<td>—</td><td><span class="nv nvp">En travail (${x.pct} %)</span></td>`}</tr>`).join("")}</table>`:""}${r.length?`<p class="muted fiche-r">Pas encore travaillé : ${r.map(x=>c(g.comps.length>1?x.code:x.titre)).join(", ")}</p>`:""}</div>`}).join("")}
+  <div class="fiche-obs"><b>Observations du professeur</b></div>
+  <p class="muted fiche-r">Niveaux, sur 20 : non acquis sous 8, en cours d’acquisition de 8 à 12, acquis de 12 à 16, maîtrisé à partir de 16.</p></section>`}
+function OTMcompB(){let a=P.app,b=a.querySelector(".do-print"),x=a.querySelector(".edx");b&&(b.onclick=()=>window.print());x&&(x.onchange=()=>{OTMed=x.checked;Yt()})}
 var OTMprof=null;
 var OTMs=null;
 var OTMsiteData={};
