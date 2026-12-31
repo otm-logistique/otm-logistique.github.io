@@ -113,7 +113,7 @@ a.mod-card:hover{color:inherit;border-color:var(--teal);transform:translateY(-2p
 .step.done .step-ico{background:var(--ok);color:#fff}
 .step-body{flex:1;min-width:0}
 .step-body p{margin:.2em 0 .7em}
-.acts{display:grid;gap:8px}
+.acts{display:grid;gap:8px}.acts-plus{margin:10px 0 0}@media(max-width:600px){.cx .tbl th,.cx .tbl td{padding:8px 5px;font-size:.82rem;letter-spacing:0;white-space:normal;text-transform:none}}
 .act{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-m);text-decoration:none;color:inherit;background:#fff}
 .act:hover{color:inherit;border-color:var(--teal)}
 .act.done{background:var(--bg)}
@@ -577,7 +577,7 @@ html.a-dys .page,html.a-t1 .page,html.a-t2 .page{word-break:break-word;overflow-
   <div id="app"><div class="page"><p>Chargement…</p></div></div>
   <noscript>Active JavaScript pour utiliser ce site.</noscript>
   <script type="module">// Cours chargés seulement pour la classe demandée. Changer OTMver à chaque publication d'un fichier de lib/.
-var OTMver="20261231-6";
+var OTMver="20261231-7";
 var V={
  "cap": {"id": "cap","name": "CAP 2OOL","fullName": "CAP Opérateur, opératrice logistique","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
  "tool": {"id": "tool","name": "CAP TOOL","fullName": "CAP Opérateur, opératrice logistique — 2e année","level": "simple","paperByDefault": false,"pret": true,"blocs": [] },
@@ -643,7 +643,7 @@ function __pB(e){return e.id==="tool"&&!!window.__mkToolB}
 function __aB(t){return(t?.unlocked||[]).includes("#b")}
 var __cB=null;
 function __cours(e,t){return __pB(e)&&__aB(t)?__cB||=__mkToolB(e):e}
-function qe(e,s,t,i,n){e=__cours(e,t);let r=i.filter(p=>p.student_id===void 0||p.student_id===t.id).filter(p=>!p.voided),l=new Set(t.unlocked||[]),a=Me(s),o=!0,d=!0,m=null,u=[];for(let p of te(e)){p.bloc!==m&&(m?.parallel&&(o=d),p.bloc.parallel&&(d=o,o=!0),m=p.bloc);let h=ns(s,p.bloc,p),y=r.filter(b=>b.module_id===p.id),S=y.filter(b=>b.kind==="test").sort((b,re)=>b.created_at<re.created_at?-1:1)[0]||null,ce=y.some(b=>b.kind==="course"),pe=(p.activites||[]).map(b=>b.id),Y={};y.filter(b=>b.kind==="activity").forEach(b=>{Y[b.item_id]=Math.max(Y[b.item_id]??0,b.score)});let me=pe.filter(b=>b in Y).length,fe=n.find(b=>b.student_id===t.id&&b.module_id===p.id)||n.find(b=>!b.student_id&&b.module_id===p.id),J=S?Ye(S.score):null,X=fe?Number(fe.grade):null,k=J;J!=null&&X!=null?k=Math.round((J*(100-a)+X*a)/100*10)/10:J==null&&X!=null&&(k=X);let $={module:p,bloc:p.bloc,vis:h,test:S,courseDone:ce,best:Y,actDone:me,actTotal:pe.length,online20:J,paper20:X,final20:k,lockReason:null,status:null},Z=!!S;if(l.has("*")){$.vis="open",$.status=Z?"done":p.ready?ce||me?"inprogress":"available":"soon",u.push($);continue}if(h==="hidden"){$.status="hidden",u.push($);continue}if(!Z&&!p.ready){$.status="soon",u.push($);continue}Z?$.status="done":p.ready?h==="locked"?($.status="locked",$.lockReason="prof"):o||p.bloc.libre||l.has(p.id)?$.status=ce||me?"inprogress":"available":($.status="locked",$.lockReason="prev"):$.status="soon",o=Z,u.push($)}return u}
+function qe(e,s,t,i,n){e=__cours(e,t);let r=i.filter(p=>p.student_id===void 0||p.student_id===t.id).filter(p=>!p.voided),l=new Set(t.unlocked||[]),a=Me(s),o=!0,d=!0,m=null,u=[];for(let p of te(e)){p.bloc!==m&&(m?.parallel&&(o=d),p.bloc.parallel&&(d=o,o=!0),m=p.bloc);let h=ns(s,p.bloc,p),y=r.filter(b=>b.module_id===p.id),S=y.filter(b=>b.kind==="test").sort((b,re)=>b.created_at<re.created_at?-1:1)[0]||null,ce=y.some(b=>b.kind==="course"),pe=(p.activites||[]).filter(b=>!b.plus).map(b=>b.id),Y={};y.filter(b=>b.kind==="activity").forEach(b=>{Y[b.item_id]=Math.max(Y[b.item_id]??0,b.score)});let me=pe.filter(b=>b in Y).length,fe=n.find(b=>b.student_id===t.id&&b.module_id===p.id)||n.find(b=>!b.student_id&&b.module_id===p.id),J=S?Ye(S.score):null,X=fe?Number(fe.grade):null,k=J;J!=null&&X!=null?k=Math.round((J*(100-a)+X*a)/100*10)/10:J==null&&X!=null&&(k=X);let $={module:p,bloc:p.bloc,vis:h,test:S,courseDone:ce,best:Y,actDone:me,actTotal:pe.length,online20:J,paper20:X,final20:k,lockReason:null,status:null},Z=!!S;if(l.has("*")){$.vis="open",$.status=Z?"done":p.ready?ce||me?"inprogress":"available":"soon",u.push($);continue}if(h==="hidden"){$.status="hidden",u.push($);continue}if(!Z&&!p.ready){$.status="soon",u.push($);continue}Z?$.status="done":p.ready?h==="locked"?($.status="locked",$.lockReason="prof"):o||p.bloc.libre||p.libre||l.has(p.id)?$.status=ce||me?"inprogress":"available":($.status="locked",$.lockReason="prev"):$.status="soon",p.libre||(o=Z),u.push($)}return u}
 function se(e){let s=e.map(t=>t.final20).filter(t=>t!=null);return s.length?Math.round(s.reduce((t,i)=>t+i,0)/s.length*10)/10:null}
 var ie=e=>e.last_seen&&Date.now()-new Date(e.last_seen).getTime()<9e4;
 var c=e=>String(e??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[s]).replace(/&lt;i class=(ic-[a-z0-9-]+)&gt;&lt;\/i&gt;/g,"<i class=$1></i>");
@@ -757,13 +757,13 @@ function le(e,s,{back:t}={}){let i=V[g.student.class_id];OTMaide();e.innerHTML=`
   </header><main class="page">${s}</main>
   <footer class="app-foot"><a href="#/donnees"><i class=ic-lock></i> Données personnelles</a></footer>`,e.querySelector(".aide-btn").onclick=x=>OTMaidePanneau(x.currentTarget),e.querySelector(".logout").onclick=async()=>{await K("Te d\xE9connecter ?",{ok:"Me d\xE9connecter"})&&_t()}}
 var us={done:["<i class=ic-done></i>","Termin\xE9"],available:["<i class=ic-play></i>","\xC0 faire"],inprogress:["<i class=ic-wait></i>","En cours"],locked:["<i class=ic-lock></i>","Verrouill\xE9"],soon:["<i class=ic-tool></i>","Bient\xF4t disponible"]};
-async function Ft(e){if(!await oe(5e3))return;ae("Accueil");let s=V[g.student.class_id],i=qe(s,g.settings,g.student,g.attempts,g.paper).filter(d=>d.status!=="hidden"),n=i.filter(d=>d.status==="done").length,r=se(i),l=i.find(d=>d.status==="available"||d.status==="inprogress"),a=be(g.settings),o=`<section class="hero">
+async function Ft(e){if(!await oe(5e3))return;ae("Accueil");let s=V[g.student.class_id],i=qe(s,g.settings,g.student,g.attempts,g.paper).filter(d=>d.status!=="hidden"),i0=i.filter(d=>!d.module.libre),n=i0.filter(d=>d.status==="done").length,r=se(i),l=i.find(d=>d.status==="available"||d.status==="inprogress"),a=be(g.settings),o=`<section class="hero">
     <div><h1>Bonjour ${c(g.student.pseudo)}</h1><p class="muted">${c(s.fullName)}</p></div>
     <div class="hero-stats">
-      <div class="stat"><b>${n}/${i.length}</b><span>modules termin\xE9s</span></div>
+      <div class="stat"><b>${n}/${i0.length}</b><span>modules termin\xE9s</span></div>
       <div class="stat"><b>${w(r)}</b><span>moyenne /20</span></div>
     </div>
-    <div class="bar big"><div class="bar-fill" style="width:${i.length?n/i.length*100:0}%"></div></div>
+    <div class="bar big"><div class="bar-fill" style="width:${i0.length?n/i0.length*100:0}%"></div></div>
     ${l?`<a class="btn primary" href="#/eleve/m/${l.module.id}">${l.status==="inprogress"?"Continuer":"Commencer"} : ${c(l.module.title)} \u2192</a>`:""}
   </section>`;a!=="hidden"&&i.some(d=>d.module.ready)&&(o+=`<a class="games-tile ${a==="locked"?"locked":""}" href="${a==="open"?"#/eleve/jeux":"#/eleve"}"><i class=ic-game></i> <b>Espace jeux</b> <span>${a==="open"?"Ouvert":"<i class=ic-lock></i> Ferm\xE9 pour le moment"}</span></a>`);for(let d of s.blocs){let m=i.filter(u=>u.bloc.id===d.id);if(m.length){o+=`<section class="bloc"><div class="bloc-head"><span class="bloc-code">${c(d.code)}</span><h2>${c(d.title)}</h2><p class="muted">${c(d.desc)}</p></div><div class="mod-grid">`;for(let u of m){let[p,h]=us[u.status],y=["done","available","inprogress"].includes(u.status),S=u.status==="locked"?u.lockReason==="prof"?"Ouvert plus tard par ton professeur":"Termine le module pr\xE9c\xE9dent pour le d\xE9bloquer":"";o+=`<${y?"a":"div"} class="mod-card st-${u.status}" ${y?`href="#/eleve/m/${u.module.id}"`:""}>
         <div class="mod-num">Module ${u.module.num}</div>
@@ -788,7 +788,7 @@ async function Nt(e,s){if(!await oe(6e4))return;let t=Ne(s);if(!t||!["done","ava
       <a class="btn ${t.courseDone?"":"primary"}" href="#/eleve/m/${i.id}/cours">${t.courseDone?"Relire le cours":"Commencer le cours"}</a></div></li>
     <li class="step ${n?"done":t.courseDone?"current":""}"><div class="step-ico">${n?"<i class=ic-check></i>":"2"}</div>
       <div class="step-body"><h3>Les activit\xE9s (${t.actDone}/${t.actTotal})</h3><p>Entra\xEEne-toi autant que tu veux : ton meilleur score est gard\xE9.</p>
-      <div class="acts">${i.activites.map(a=>{let o=t.best[a.id];return`<a class="act ${o!=null?"done":""} ${t.courseDone?"":"disabled"}" href="${t.courseDone?`#/eleve/m/${i.id}/a/${a.id}`:"javascript:void 0"}">
+      <div class="acts">${i.activites.map((a,k)=>{let o=t.best[a.id];return`${a.plus&&!i.activites[k-1]?.plus?'<p class="acts-plus"><b>Pour t’entraîner encore</b><br>Ces activités ne bloquent pas le test.</p>':""}<a class="act ${o!=null?"done":""} ${t.courseDone?"":"disabled"}" href="${t.courseDone?`#/eleve/m/${i.id}/a/${a.id}`:"javascript:void 0"}">
           <span class="act-emoji k-${(a.kind||"")[0]==="J"?a.kind==="Jeu"?"jeu":"role":a.kind==="Exercice"?"exo":"cas"}">${a.emoji||"<i class=ic-puzzle></i>"}</span><span class="act-txt"><small>${c(a.kind||"Activit\xE9")}</small>${c(a.title)}</span>
           <span class="act-score">${o!=null?Oe(o)+`<small>${o}%</small>`:t.courseDone?"<i class=ic-play></i>":"<i class=ic-lock></i>"}</span></a>`}).join("")}</div>
       ${t.courseDone?"":'<p class="lock-txt"><i class=ic-lock></i> Termine d\u2019abord le cours.</p>'}</div></li>
@@ -796,7 +796,7 @@ async function Nt(e,s){if(!await oe(6e4))return;let t=Ne(s);if(!t||!["done","ava
       <div class="step-body"><h3>Le test final not\xE9</h3>
       ${t.test?`<div class="result-line"><span class="big-grade">${w(t.online20)}<small>/20</small></span><span class="muted">(${t.test.score}/100)</span>
         ${t.paper20!=null?`<span class="muted">\xB7 Partie papier : ${w(t.paper20)}/20 \xB7 <b>Note finale : ${w(t.final20)}/20</b></span>`:""}</div>
-        <details><summary>Voir ma correction</summary>${ue(t.test.details?.results)}</details>`:r?`<p>Une seule tentative. Il d\xE9bloque le module suivant.</p><a class="btn primary" href="#/eleve/m/${i.id}/test">Passer le test</a>`:'<p class="lock-txt"><i class=ic-lock></i> Termine le cours et toutes les activit\xE9s pour d\xE9bloquer le test.</p>'}
+        <details><summary>Voir ma correction</summary>${ue(t.test.details?.results)}</details>`:r?`<p>Une seule tentative.${i.libre?"":" Il d\xE9bloque le module suivant."}</p><a class="btn primary" href="#/eleve/m/${i.id}/test">Passer le test</a>`:'<p class="lock-txt"><i class=ic-lock></i> Termine le cours et toutes les activit\xE9s pour d\xE9bloquer le test.</p>'}
       </div></li>
   </ol>`;le(e,l,{back:"#/eleve"})}
 async function zt(e,s){if(!g&&!await oe())return;let t=Ne(s);if(!t||t.status==="locked"||t.status==="hidden"){location.hash="#/eleve";return}let i=t.module,n=0,r=Date.now();le(e,'<div class="cours"><div class="bar"><div class="bar-fill"></div></div><div class="card slide"></div></div>',{back:`#/eleve/m/${i.id}`});let l=e.querySelector(".slide"),a=e.querySelector(".bar-fill"),o=()=>{let d=i.cours[n];if(ae(`Module ${i.num} \xB7 cours ${n+1}/${i.cours.length}`),a.style.width=(n+1)/i.cours.length*100+"%",l.innerHTML=`<div class="qnum">\xC9tape ${n+1} / ${i.cours.length}</div><h2>${c(d.titre)}</h2><div class="cours-body">${d.html}</div><div class="verif"></div>
@@ -817,7 +817,7 @@ async function Bt(e,s){if(!await oe())return;let t=Ne(s);if(!t||t.test||!t.cours
           <h2>Test termin\xE9 <i class=ic-check></i></h2>
           <div class="big-grade">${w(Ye(a))}<small>/20</small></div>
           <p class="muted">${a}/100</p>
-          <p>${a>=50?"Le module suivant est d\xE9bloqu\xE9 <i class=ic-party-popper></i>":"Le module suivant est d\xE9bloqu\xE9, mais pense \xE0 revoir ce module avec ton professeur."}</p>
+          <p>${i.libre?(a>=70?"Objectif du CACES atteint : au moins 70 %.":"L’objectif du CACES est de 70 %. Relis le cours et refais les niveaux."):a>=50?"Le module suivant est d\xE9bloqu\xE9 <i class=ic-party-popper></i>":"Le module suivant est d\xE9bloqu\xE9, mais pense \xE0 revoir ce module avec ton professeur."}</p>
           <details open><summary>Ma correction</summary>${ue(m)}</details>
           <div class="nav"><a class="btn primary" href="#/eleve">Retour \xE0 mon parcours</a></div></div>`}})}}
 async function Vt(e,k){if(!await oe(k?6e4:0))return;if(be(g.settings)!=="open"){location.hash="#/eleve";return}ae("Espace jeux");await OTMscript("jeux");OTMaide();if(!location.hash.startsWith("#/eleve/jeux"))return;
