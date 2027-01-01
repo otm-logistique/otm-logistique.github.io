@@ -1,0 +1,4 @@
+Voix de synthèse : ces enregistrements sont produits par un ordinateur, pas par une personne.
+Modèle : Supertonic 3 (Supertone Inc.), voix 5, calculé avec sherpa-onnx, sans service en ligne.
+Code du modèle : licence MIT. Poids du modèle : licence OpenRAIL-M.
+Un fichier par phrase du site (MP3, 24 kHz, 32 kbit/s), nommé d'après le texte de la phrase.
